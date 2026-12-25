@@ -29,6 +29,15 @@ with an empty input region is the remaining option.
 - Config: `~/.config/wldim.conf` (single int 0–90 = dim amount).
 - `SIGUSR1` reloads the config (handy for testing without the slider).
 
+## Limitations
+
+- The mouse cursor is not dimmed: KWin composites the cursor above all
+  layer-shell layers (usually on a dedicated hardware cursor plane), so no
+  client surface can cover it — most noticeable with the animated spinner.
+  A darkened cursor theme is the only workaround.
+- The logout/shutdown screen is undimmed: the overlay dies with the session
+  and SDDM/Plymouth render at raw hardware backlight.
+
 ## Build
 
 Requires flatpak runtimes: `org.kde.Sdk//6.11` (Qt6 + wayland-scanner) and
